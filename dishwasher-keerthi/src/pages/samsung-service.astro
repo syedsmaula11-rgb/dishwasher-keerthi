@@ -1,0 +1,99 @@
+---
+import BrandLanding from '../components/BrandLanding.astro';
+
+const brand = 'Samsung';
+const slug = 'samsung';
+const heroDesc = 'Expert Samsung dishwasher repair and installation in Bangalore. We fix drain issues, water leakage, error codes, heating faults and door lock problems for all Samsung models.';
+
+const models = [
+  'Samsung Linear Wash Dishwasher',
+  'Samsung StormWash Series',
+  'Samsung 12 / 13 / 14 Place Settings',
+  'Samsung Built-In Dishwasher',
+  'Samsung Freestanding',
+  'Samsung Smart Dishwasher',
+];
+
+const issues = [
+  {
+    title: 'Samsung Dishwasher Not Draining',
+    desc: 'Clogged filter, drain pump failure or hose blockage fixed at your doorstep.',
+  },
+  {
+    title: 'Samsung Error Code Display (4E / 5E / LE)',
+    desc: '4E, 5E, LE and other Samsung error codes diagnosed and cleared quickly.',
+  },
+  {
+    title: 'Water Leakage / Door Issue',
+    desc: 'Door gasket seal, hose leak or overfilling issue repaired on-site.',
+  },
+  {
+    title: 'Dishes Not Drying / Heating Fault',
+    desc: 'Heating element, sensor or thermostat fault repaired with quality parts.',
+  },
+  {
+    title: 'Not Starting / Power Issue',
+    desc: 'Control panel and power board troubleshooting by experienced technicians.',
+  },
+  {
+    title: 'Samsung Installation & Demo',
+    desc: 'New Samsung dishwasher installation with inlet, drain & electrical setup.',
+  },
+];
+
+const reviews = [
+  {
+    name: 'Sneha Kulkarni',
+    area: 'Bellandur, Bangalore',
+    text: 'My Samsung dishwasher was leaking water near the door. Technician found a worn gasket and replaced it on the spot. Very neat work.',
+  },
+  {
+    name: 'Varun Mehta',
+    area: 'Indiranagar, Bangalore',
+    text: 'Samsung dishwasher showed 4E error. Technician diagnosed the inlet valve issue and fixed it at doorstep. Fair pricing and 90 days warranty.',
+  },
+  {
+    name: 'Kavita Reddy',
+    area: 'Koramangala, Bangalore',
+    text: 'Booked Samsung dishwasher service for poor drying. Heating element replaced with quality part. Dishes are coming out dry now.',
+  },
+  {
+    name: 'Sandeep Nair',
+    area: 'Electronic City, Bangalore',
+    text: 'New Samsung dishwasher installation and demo was done properly. Explained usage and filter cleaning clearly.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you repair all Samsung dishwasher models in Bangalore?',
+    a: 'Yes, we service Samsung Linear Wash, StormWash, built-in and freestanding models at your doorstep across Bangalore.',
+  },
+  {
+    q: 'My Samsung dishwasher shows 4E / 5E error. Can you fix it?',
+    a: 'Yes, 4E usually indicates a water supply issue and 5E indicates a drain/leak fault. We diagnose and fix them on-site.',
+  },
+  {
+    q: 'What is the service charge for Samsung dishwasher repair?',
+    a: 'Doorstep inspection/service starts from ₹299. Parts and major repair cost are shared clearly before work begins.',
+  },
+  {
+    q: 'Do you provide warranty on Samsung dishwasher repair?',
+    a: 'Yes, up to 90 days service warranty* on repair work done (T&C apply).',
+  },
+  {
+    q: 'Do you install new Samsung dishwashers?',
+    a: 'Yes, we handle new Samsung dishwasher installation including inlet, drain and basic electrical checks with demo.',
+  },
+];
+---
+
+<BrandLanding
+  brand={brand}
+  slug={slug}
+  heroDesc={heroDesc}
+  models={models}
+  issues={issues}
+  reviews={reviews}
+  faqs={faqs}
+/>

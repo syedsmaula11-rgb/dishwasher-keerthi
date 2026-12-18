@@ -1,0 +1,99 @@
+---
+import BrandLanding from '../components/BrandLanding.astro';
+
+const brand = 'LG';
+const slug = 'lg';
+const heroDesc = 'Expert LG dishwasher repair and installation in Bangalore. We fix drain issues, error codes, heating faults, noise problems and door lock issues for all LG dishwasher models.';
+
+const models = [
+  'LG Front Control Dishwasher',
+  'LG Top Control Dishwasher',
+  'LG Smart Dishwasher',
+  'LG 12 / 13 / 14 Place Settings',
+  'LG Built-In Dishwasher',
+  'LG QuadWash Series',
+];
+
+const issues = [
+  {
+    title: 'LG Dishwasher Not Draining',
+    desc: 'Blocked filter, drain pump failure or kinked drain hose fixed at your doorstep.',
+  },
+  {
+    title: 'LG Error Code Display (IE / OE / LE)',
+    desc: 'IE, OE, LE and other LG error codes diagnosed and cleared quickly.',
+  },
+  {
+    title: 'Dishes Not Drying / Heating Fault',
+    desc: 'Heating element and thermostat issues repaired with quality spare parts.',
+  },
+  {
+    title: 'Unusual Noise / Vibration',
+    desc: 'Spray arm blockage, worn bearings or loose motor mount inspected and repaired.',
+  },
+  {
+    title: 'Door Lock / Water Leakage',
+    desc: 'Door latch and gasket seal replacement done quickly on-site.',
+  },
+  {
+    title: 'LG Installation & Demo',
+    desc: 'New LG dishwasher installation with inlet, drain & electrical setup and demo.',
+  },
+];
+
+const reviews = [
+  {
+    name: 'Priya Nair',
+    area: 'HSR Layout, Bangalore',
+    text: 'New LG dishwasher installation and demo was done neatly. Technician explained everything about detergent and maintenance. Genuine and polite service.',
+  },
+  {
+    name: 'Ramesh Babu',
+    area: 'Marathahalli, Bangalore',
+    text: 'My LG dishwasher showed an OE error and was not draining. Technician came same day and fixed the drain pump. Good doorstep service.',
+  },
+  {
+    name: 'Anitha Rao',
+    area: 'Jayanagar, Bangalore',
+    text: 'LG dishwasher heating fault repaired at doorstep with a clear estimate before starting. 90 days warranty given.',
+  },
+  {
+    name: 'Deepak Shetty',
+    area: 'Whitefield, Bangalore',
+    text: 'Quick response for LG dishwasher service in Bangalore. Technician was knowledgeable and fixed the noise issue in one visit.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you repair all LG dishwasher models in Bangalore?',
+    a: 'Yes, we service LG front control, top control, built-in and QuadWash models at your doorstep across Bangalore.',
+  },
+  {
+    q: 'My LG dishwasher shows IE / OE / LE error. Can you fix it?',
+    a: 'Yes, IE usually indicates inlet water issue, OE drain problem and LE motor/leak fault. We diagnose and fix them on-site.',
+  },
+  {
+    q: 'What is the visit charge for LG dishwasher service?',
+    a: 'Doorstep inspection/service starts from ₹299. Parts and major repair cost are quoted clearly before work begins.',
+  },
+  {
+    q: 'Do you provide warranty on LG dishwasher repair?',
+    a: 'Yes, up to 90 days service warranty* on repair work done (T&C apply).',
+  },
+  {
+    q: 'Do you install new LG dishwashers?',
+    a: 'Yes, we handle new LG dishwasher installation including inlet, drain and basic electrical checks with demo.',
+  },
+];
+---
+
+<BrandLanding
+  brand={brand}
+  slug={slug}
+  heroDesc={heroDesc}
+  models={models}
+  issues={issues}
+  reviews={reviews}
+  faqs={faqs}
+/>
