@@ -1,0 +1,110 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Book Service',
+    desc: 'Fill the form, call 78299 25997 or WhatsApp us with your dishwasher brand & issue.',
+  },
+  {
+    num: '02',
+    title: 'Doorstep Visit in 60 Mins*',
+    desc: 'Our verified technician reaches your Bangalore location at your preferred slot.',
+  },
+  {
+    num: '03',
+    title: 'Inspection & Clear Estimate',
+    desc: 'We check the fault and share a transparent repair estimate before starting any work.',
+  },
+  {
+    num: '04',
+    title: 'Repair & 90 Days Warranty*',
+    desc: 'On-site repair with quality spare parts and 90 days service warranty* on work done.',
+  },
+];
+---
+
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <h2>How Our <span class="blue-text">Dishwasher Service</span> Works</h2>
+      <p>Simple 4-step doorstep process across Bangalore — fast, transparent and reliable.</p>
+    </div>
+
+    <div class="steps-grid">
+      {steps.map((s) => (
+        <div class="step-card">
+          <span class="step-num">{s.num}</span>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="step-note">
+      *60-minute response subject to technician availability &amp; location. T&amp;C apply.
+    </p>
+  </div>
+</section>
+
+<style>
+  .blue-text { color: #0b63d6; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .step-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 4px solid #0b63d6;
+    border-radius: 12px;
+    padding: 18px 16px;
+    position: relative;
+  }
+
+  .step-num {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #0b63d6;
+    background: #dbeafe;
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+
+  .step-card h3 {
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+    font-weight: 800;
+  }
+
+  .step-card p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .step-note {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .steps-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .steps-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+</style>

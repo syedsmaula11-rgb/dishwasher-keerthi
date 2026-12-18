@@ -1,0 +1,86 @@
+---
+const points = [
+  {
+    icon: '⚡',
+    title: 'Fast Response',
+    desc: 'Quick coordination and same-day or next-day visit across Bangalore wherever possible.',
+  },
+  {
+    icon: '🛠️',
+    title: 'Experienced Technicians',
+    desc: 'Hands-on experience with home and commercial dishwasher systems.',
+  },
+  {
+    icon: '💰',
+    title: 'Transparent Pricing',
+    desc: 'Clear diagnosis and upfront estimate shared before any repair work begins.',
+  },
+  {
+    icon: '✅',
+    title: 'Quality Parts',
+    desc: 'Genuine and reliable replacement parts for long-lasting repairs.',
+  },
+];
+---
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why Choose Uniquick Dishwasher Care</h2>
+      <p>Reliable, independent dishwasher repair service across Bangalore.</p>
+    </div>
+
+    <div class="why-grid">
+      {points.map((p) => (
+        <div class="why-item">
+          <div class="why-icon" aria-hidden="true">{p.icon}</div>
+          <h3>{p.title}</h3>
+          <p>{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .why-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .why-icon {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .why-item h3 {
+    margin-bottom: 6px;
+  }
+
+  .why-item p {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    .why-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 560px) {
+    .why-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import BrandLanding from '../components/BrandLanding.astro';
+
+const brand = 'IFB';
+const slug = 'ifb';
+const heroDesc = 'Expert IFB dishwasher repair and installation in Bangalore. We fix all IFB Neptun and Aqua series issues including drain, error codes, heating faults and door lock problems.';
+
+const models = [
+  'IFB Neptun',
+  'IFB Aqua',
+  'IFB 12 / 13 / 14 Place Settings',
+  'IFB Built-In',
+  'IFB Freestanding',
+  'IFB Front Load Dishwasher',
+];
+
+const issues = [
+  {
+    title: 'IFB Dishwasher Not Draining',
+    desc: 'Filter choke, drain pump or hose blockage fixed at your doorstep.',
+  },
+  {
+    title: 'IFB Error Code Fix',
+    desc: 'All common IFB Neptun / Aqua error codes diagnosed and cleared quickly.',
+  },
+  {
+    title: 'Water Not Heating / Poor Drying',
+    desc: 'Heating element, thermostat or sensor fault repaired with quality replacement parts.',
+  },
+  {
+    title: 'Door Lock / Leakage Issue',
+    desc: 'Door latch and gasket seal replacement done quickly on-site.',
+  },
+  {
+    title: 'Not Starting / No Power',
+    desc: 'Control panel and power board troubleshooting by experienced technicians.',
+  },
+  {
+    title: 'IFB Installation & Demo',
+    desc: 'New IFB dishwasher installation with inlet, drain & electrical setup.',
+  },
+];
+
+const reviews = [
+  {
+    name: 'Pooja Shetty',
+    area: 'Marathahalli, Bangalore',
+    text: 'IFB Neptun dishwasher was not draining. Technician came within 60 mins, cleaned the filter and fixed the drain pump. Great doorstep service!',
+  },
+  {
+    name: 'Nikhil Jain',
+    area: 'BTM Layout, Bangalore',
+    text: 'IFB dishwasher error code fixed the same day. Fair charges, clear explanation and 90 days warranty given.',
+  },
+  {
+    name: 'Lakshmi Prasad',
+    area: 'Rajajinagar, Bangalore',
+    text: 'IFB dishwasher installation and demo done perfectly. Technician explained how to clean the filter and maintain it properly.',
+  },
+  {
+    name: 'Rahul Sharma',
+    area: 'Whitefield, Bangalore',
+    text: 'Booked IFB dishwasher repair for a heating issue. Dishes are drying properly again. Genuine parts and polite technician.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you service IFB Neptun and Aqua dishwasher models in Bangalore?',
+    a: 'Yes, we repair all IFB Neptun and Aqua series models at your doorstep across Bangalore.',
+  },
+  {
+    q: 'What is the visit charge for IFB dishwasher service?',
+    a: 'Doorstep inspection/service starts from ₹299. Spare parts and major repair cost are shared clearly before starting work.',
+  },
+  {
+    q: 'Do you provide warranty on IFB dishwasher repair?',
+    a: 'Yes, up to 90 days service warranty* on repair work done (T&C apply).',
+  },
+  {
+    q: 'Can you visit the same day in Bangalore?',
+    a: 'Yes, same-day visits are possible within 60 mins* subject to location and technician availability. Call to confirm your slot.',
+  },
+  {
+    q: 'Do you install new IFB dishwashers?',
+    a: 'Yes, we handle new IFB dishwasher installation including inlet, drain and basic electrical checks.',
+  },
+];
+---
+
+<BrandLanding
+  brand={brand}
+  slug={slug}
+  heroDesc={heroDesc}
+  models={models}
+  issues={issues}
+  reviews={reviews}
+  faqs={faqs}
+/>

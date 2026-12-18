@@ -1,0 +1,99 @@
+---
+import BrandLanding from '../components/BrandLanding.astro';
+
+const brand = 'Bosch';
+const slug = 'bosch';
+const heroDesc = 'Expert Bosch dishwasher repair and installation in Bangalore. We fix E15/E24 errors, drain issues, heating faults and noise problems for all Bosch series.';
+
+const models = [
+  'Bosch Serie 2',
+  'Bosch Serie 4',
+  'Bosch Serie 6',
+  'Bosch Serie 8',
+  'Bosch SMV / SMS Series',
+  'Bosch Built-In',
+];
+
+const issues = [
+  {
+    title: 'Bosch E15 / E24 Error Fix',
+    desc: 'Water in base tray or blocked drain — diagnosed and fixed at your doorstep.',
+  },
+  {
+    title: 'Bosch Dishwasher Not Draining',
+    desc: 'Clogged filter, drain pump failure or kinked hose resolved on-site.',
+  },
+  {
+    title: 'Heating / Drying Fault',
+    desc: 'Water not heating or dishes staying wet — thermostat and heating element checked.',
+  },
+  {
+    title: 'Unusual Noise / Vibration',
+    desc: 'Spray arm blockage, worn bearing or loose motor mount inspected and repaired.',
+  },
+  {
+    title: 'Door Lock / Leakage Issue',
+    desc: 'Door gasket and latch replacement done with quality parts.',
+  },
+  {
+    title: 'Bosch Installation & Demo',
+    desc: 'New Bosch built-in or freestanding dishwasher setup with plumbing checks.',
+  },
+];
+
+const reviews = [
+  {
+    name: 'Karthik Iyer',
+    area: 'Koramangala, Bangalore',
+    text: 'My Bosch Serie 4 dishwasher had an E24 error. The technician diagnosed a blocked drain and fixed it within an hour. Very professional service.',
+  },
+  {
+    name: 'Meera Joshi',
+    area: 'Jayanagar, Bangalore',
+    text: 'Bosch dishwasher was not heating. Repaired at doorstep with a clear estimate before starting. 90 days warranty given.',
+  },
+  {
+    name: 'Arjun Rao',
+    area: 'Whitefield, Bangalore',
+    text: 'Quick response for Bosch built-in dishwasher service in Bangalore. Technician was knowledgeable and neat.',
+  },
+  {
+    name: 'Sneha Reddy',
+    area: 'Indiranagar, Bangalore',
+    text: 'Booked doorstep service for Bosch error code issue. Clean work and dishes are drying properly again. Highly recommended.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you repair all Bosch dishwasher series in Bangalore?',
+    a: 'Yes, we service Serie 2, 4, 6, 8 and SMV/SMS built-in models at your doorstep across Bangalore.',
+  },
+  {
+    q: 'My Bosch dishwasher shows E15 / E24 error. Can you fix it?',
+    a: 'Yes, E15/E24 usually indicates water in the base tray or a drain blockage. We diagnose and fix it on-site.',
+  },
+  {
+    q: 'What is the service charge for Bosch dishwasher repair?',
+    a: 'Doorstep inspection/service starts from ₹299. Parts and major repair cost are shared before work begins.',
+  },
+  {
+    q: 'Do you provide warranty on Bosch repair?',
+    a: 'Yes, up to 90 days service warranty* on repair work done (T&C apply).',
+  },
+  {
+    q: 'How fast can you visit?',
+    a: 'We aim for a doorstep visit within 60 mins* subject to location and technician availability.',
+  },
+];
+---
+
+<BrandLanding
+  brand={brand}
+  slug={slug}
+  heroDesc={heroDesc}
+  models={models}
+  issues={issues}
+  reviews={reviews}
+  faqs={faqs}
+/>

@@ -1,0 +1,100 @@
+---
+const reviews = [
+  {
+    name: 'Rahul Sharma',
+    area: 'Whitefield, Bangalore',
+    brand: 'IFB Dishwasher',
+    text: 'My IFB dishwasher was not draining water. Technician came within an hour, explained the issue clearly and fixed it at a fair price. 90 days warranty also given.',
+  },
+  {
+    name: 'Sneha Reddy',
+    area: 'Indiranagar, Bangalore',
+    brand: 'Bosch Dishwasher',
+    text: 'Booked doorstep service for Bosch error code issue. Very professional technician, clean work and dishes are drying properly again. Highly recommended.',
+  },
+  {
+    name: 'Imran Khan',
+    area: 'Koramangala, Bangalore',
+    brand: 'Winterhalter Commercial',
+    text: 'Our café commercial dishwasher stopped heating suddenly. Uniquick team responded fast and repaired it on the same day. Saved our business rush hour!',
+  },
+  {
+    name: 'Priya Nair',
+    area: 'HSR Layout, Bangalore',
+    brand: 'LG Dishwasher',
+    text: 'New LG dishwasher installation and demo was done neatly. Explained everything about detergent and maintenance. Genuine and polite service.',
+  },
+];
+---
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <h2>What Our <span class="blue-text">Bangalore Customers</span> Say</h2>
+      <p>Trusted doorstep dishwasher service for homes, cafés and restaurants across Bangalore.</p>
+    </div>
+
+    <div class="reviews-grid">
+      {reviews.map((r) => (
+        <article class="review-card">
+          <div class="stars" aria-label="5 star rating">★★★★★</div>
+          <p class="review-text">“{r.text}”</p>
+          <div class="reviewer">
+            <strong>{r.name}</strong>
+            <span>{r.area} • {r.brand}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .blue-text { color: #0b63d6; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .review-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .stars {
+    color: #f59e0b;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+
+  .reviewer strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--dark);
+  }
+
+  .reviewer span {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .reviews-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>

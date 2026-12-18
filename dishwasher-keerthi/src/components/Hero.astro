@@ -1,0 +1,236 @@
+---
+const phone = '+917829925997';
+const wa = 'https://wa.me/917829925997?text=Hi%2C%20I%20need%20dishwasher%20repair%20service%20in%20Bangalore';
+
+// 👇 PHOTO CHANGE OPTION
+const heroImage = '/hero.jpg';
+---
+
+<section class="hero">
+  <div class="container">
+
+    <!-- 1. TEXT AREA (Top) -->
+    <div class="hero-content">
+      <div class="trust-pills">
+        <span>⚡ Doorstep in 60 Mins*</span>
+        <span>🛡️ 90 Days Warranty*</span>
+      </div>
+
+      <h1>Dishwasher Service in <span class="blue-text">Bangalore</span></h1>
+      <p class="brand-line">Winterhalter • IFB • Electrolux Specialists</p>
+
+      <p class="hero-desc">
+        Doorstep <strong>dishwasher repair in Bangalore</strong> within 60 mins* for home &amp; commercial units.
+        We fix drain issues, error codes, heating faults &amp; installation for Winterhalter, IFB and Electrolux.
+        Service starts from <strong class="price">₹299</strong> with <strong>90 days warranty*</strong>.
+      </p>
+
+      <div class="hero-btns">
+        <a href={`tel:${phone}`} class="btn btn-blue">📞 Call Us</a>
+        <a href="#book" class="btn btn-red">📅 Book Now</a>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-icon">⚡</span>
+          <div>
+            <strong>60 Mins*</strong>
+            <span>Doorstep Visit</span>
+          </div>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">🛡️</span>
+          <div>
+            <strong>90 Days*</strong>
+            <span>Service Warranty</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. CLEAN IMAGE CARD (Bottom - Overlay Removed) -->
+    <div class="hero-media">
+      <img
+        src={heroImage}
+        alt="Dishwasher repair technician in Bangalore — Uniquick Dishwasher Care"
+        width="900"
+        height="360"
+        loading="eager"
+        onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';"
+      />
+
+      <div id="heroFallback" class="hero-fallback">
+        <span>🔧</span>
+        <strong>Uniquick Dishwasher Care</strong>
+        <small>Doorstep Repair • Bangalore</small>
+      </div>
+    </div>
+
+    <p class="hero-note">
+      *T&amp;C apply. 60-min visit subject to location &amp; availability. ₹299 is inspection/visit charge; parts extra.
+    </p>
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: #f8fafc;
+    padding: 12px 0 18px;
+  }
+
+  .hero-content {
+    margin-bottom: 12px;
+  }
+
+  .trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .trust-pills span {
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(1.42rem, 5vw, 1.95rem);
+    margin-bottom: 4px;
+    color: var(--dark);
+    line-height: 1.15;
+    font-weight: 800;
+  }
+
+  .blue-text {
+    color: #0b63d6;
+  }
+
+  .brand-line {
+    font-size: 0.85rem !important;
+    font-weight: 700;
+    color: #0b63d6 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .hero-desc {
+    color: var(--text);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  /* ₹299 Solid Blue + Blinking */
+  .price {
+    display: inline-block;
+    font-size: 1.22rem;
+    font-weight: 900;
+    color: #0b63d6;
+    animation: priceBlink 1.2s ease-in-out infinite;
+  }
+
+  @keyframes priceBlink {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+      text-shadow: 0 0 6px rgba(11, 99, 214, 0.35);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(1.06);
+      text-shadow: 0 0 0 rgba(11, 99, 214, 0);
+    }
+  }
+
+  .hero-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .btn-blue {
+    background: #1e3a8a;
+    color: #fff;
+    padding: 11px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border-radius: 9px;
+    box-shadow: 0 5px 14px rgba(30, 58, 138, 0.28);
+  }
+
+  .btn-red {
+    background: #dc2626;
+    color: #fff;
+    padding: 11px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border-radius: 9px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+
+  .stat-icon { font-size: 1.15rem; }
+  .stat strong { display: block; font-size: 0.88rem; font-weight: 800; color: var(--dark); line-height: 1.2; }
+  .stat span { font-size: 0.68rem; color: var(--muted); }
+
+  /* CLEAN IMAGE CARD */
+  .hero-media {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: linear-gradient(135deg, #0b63d6 0%, #084a9e 100%);
+    margin-top: 6px;
+    height: 175px;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-fallback {
+    display: none;
+    height: 175px;
+    color: #fff;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .hero-fallback span { font-size: 1.8rem; }
+  .hero-fallback strong { font-size: 1.1rem; }
+  .hero-fallback small { font-size: 0.76rem; opacity: 0.92; }
+
+  .hero-note {
+    margin-top: 8px;
+    font-size: 0.66rem !important;
+    color: var(--muted) !important;
+    line-height: 1.3 !important;
+  }
+</style>

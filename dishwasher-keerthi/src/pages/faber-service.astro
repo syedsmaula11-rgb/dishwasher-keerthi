@@ -1,0 +1,68 @@
+---
+import BrandLanding from '../components/BrandLanding.astro';
+
+const brand = 'Faber';
+const slug = 'faber';
+const heroDesc = 'Expert Faber dishwasher repair and installation in Bangalore. We fix drain issues, error codes, heating faults and door lock problems.';
+
+const models = [
+  'Faber Built-In',
+  'Faber Freestanding',
+  'Faber 12 / 13 / 14 Place Settings',
+  'Faber Eco Series',
+  'Faber Smart Series',
+];
+
+const issues = [
+  { title: 'Faber Dishwasher Not Draining', desc: 'Filter block, drain pump failure or blocked hose fixed on-site by our technician.' },
+  { title: 'Faber Error Code Display', desc: 'Diagnosing and clearing Faber control panel error codes quickly.' },
+  { title: 'Dishes Not Drying Properly', desc: 'Heating element or thermostat fault repaired with quality replacement parts.' },
+  { title: 'Door Lock / Water Leakage', desc: 'Door latch and gasket seal replacement done at your doorstep.' },
+  { title: 'Not Starting / Power Issue', desc: 'Power board and control panel troubleshooting by trained technicians.' },
+  { title: 'Faber Installation & Demo', desc: 'New Faber dishwasher installation with inlet, drain & electrical setup.' },
+];
+
+const reviews = [
+  {
+    name: 'Rohit Verma',
+    area: 'Whitefield, Bangalore',
+    text: 'My Faber built-in dishwasher was showing an error code and not draining. Technician came on time, fixed the drain pump and explained everything clearly. 90 days warranty was also given.',
+  },
+  {
+    name: 'Anjali Mehta',
+    area: 'Indiranagar, Bangalore',
+    text: 'Booked Faber dishwasher service for a heating issue. Dishes are drying properly again. Polite technician and fair pricing.',
+  },
+  {
+    name: 'Suresh Kumar',
+    area: 'HSR Layout, Bangalore',
+    text: 'New Faber dishwasher installation and demo was done neatly. Highly recommended for doorstep service in Bangalore.',
+  },
+];
+
+const faqs = [
+  { q: 'Do you repair Faber built-in dishwashers in Bangalore?', a: 'Yes, we service all Faber built-in and freestanding dishwasher models at your doorstep across Bangalore.' },
+  { q: 'What is the visit charge for Faber dishwasher service?', a: 'Doorstep inspection/service starts from ₹299. Spare parts and major repairs are quoted clearly before work begins.' },
+  { q: 'Do you provide warranty on Faber repair?', a: 'Yes, we provide up to 90 days service warranty* on repair work done (T&C apply).' },
+  { q: 'How fast can a technician visit?', a: 'We aim for doorstep service within 60 mins* subject to location and technician availability.' },
+  { q: 'Do you install new Faber dishwashers?', a: 'Yes, we handle new Faber dishwasher installation with inlet, drain and basic electrical checks.' },
+];
+
+const otherBrands = [
+  { name: 'Bosch', slug: 'bosch' },
+  { name: 'IFB', slug: 'ifb' },
+  { name: 'KAFF', slug: 'kaff' },
+  { name: 'Siemens', slug: 'siemens' },
+];
+---
+
+<BrandLanding
+  brand={brand}
+  slug={slug}
+  heroDesc={heroDesc}
+  models={models}
+  issues={issues}
+  reviews={reviews}
+  faqs={faqs}
+  otherBrands={otherBrands}
+/>

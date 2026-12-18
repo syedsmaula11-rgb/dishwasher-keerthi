@@ -1,0 +1,136 @@
+---
+const brands = [
+  {
+    name: 'Bosch',
+    keywords: ['Bosch dishwasher repair Bangalore', 'Bosch error code fix', 'Doorstep service'],
+  },
+  {
+    name: 'Siemens',
+    keywords: ['Siemens dishwasher repair', 'Drain & pump fix', 'Bangalore service'],
+  },
+  {
+    name: 'IFB',
+    keywords: ['IFB dishwasher service Bangalore', 'IFB repair near me', 'Installation'],
+  },
+  {
+    name: 'Samsung',
+    keywords: ['Samsung dishwasher repair', 'Error code & heating fix', 'Home service'],
+  },
+  {
+    name: 'LG',
+    keywords: ['LG dishwasher service Bangalore', 'No drain / leak repair', 'AMC'],
+  },
+  {
+    name: 'KAFF',
+    keywords: ['KAFF dishwasher repair', 'Built-in dishwasher service', 'Bangalore'],
+  },
+  {
+    name: 'AmazonBasics',
+    keywords: ['AmazonBasics dishwasher repair', 'Not starting / noise fix', 'Doorstep'],
+  },
+  {
+    name: 'Voltas Beko',
+    keywords: ['Voltas Beko dishwasher service', 'Spare parts & repair', 'Bangalore'],
+  },
+  {
+    name: 'Hafele',
+    keywords: ['Hafele dishwasher repair', 'Installation & servicing', 'Bangalore'],
+  },
+  {
+    name: 'Faber',
+    keywords: ['Faber dishwasher repair', 'Error code / water issue', 'Doorstep service'],
+  },
+];
+---
+
+<section class="section section-soft" id="brands">
+  <div class="container">
+    <div class="section-head">
+      <h2>Dishwasher Brands We Service in Bangalore</h2>
+      <p>
+        Expert doorstep repair, installation and maintenance for all major dishwasher
+        brands. Fast response and 90 days service warranty*.
+      </p>
+    </div>
+
+    <div class="brand-grid">
+      {brands.map((b) => (
+        <article class="brand-card">
+          <h3>{b.name} Dishwasher Repair</h3>
+          <ul class="kw-list">
+            {b.keywords.map((k) => (
+              <li><span>{k}</span></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <p class="brand-disclaimer">
+      <strong>Disclaimer:</strong> Uniquick Dishwasher Care is an independent service
+      provider. All brand names and trademarks belong to their respective owners and
+      are used for identification purposes only. We are not an authorized service
+      center of any brand.
+    </p>
+  </div>
+</section>
+
+<style>
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .brand-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+
+  .brand-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .brand-card h3 {
+    font-size: 1.08rem;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+  }
+
+  .kw-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kw-list li span {
+    display: inline-block;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 99px;
+  }
+
+  .brand-disclaimer {
+    margin-top: 24px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* Tablet */
+  @media (max-width: 768px) {
+    .brand-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

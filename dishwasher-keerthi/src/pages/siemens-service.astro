@@ -1,0 +1,99 @@
+---
+import BrandLanding from '../components/BrandLanding.astro';
+
+const brand = 'Siemens';
+const slug = 'siemens';
+const heroDesc = 'Expert Siemens dishwasher repair and installation in Bangalore. We fix iQ100 to iQ700 series errors, drain issues, heating faults and door lock problems.';
+
+const models = [
+  'Siemens iQ100',
+  'Siemens iQ300',
+  'Siemens iQ500',
+  'Siemens iQ700',
+  'Siemens Built-In',
+  'Siemens 12 / 13 / 14 Place Settings',
+];
+
+const issues = [
+  {
+    title: 'Siemens Error Code Fix',
+    desc: 'E15, E24, E09 and other Siemens error codes diagnosed and cleared quickly.',
+  },
+  {
+    title: 'Siemens Dishwasher Not Draining',
+    desc: 'Filter block, drain pump failure or hose issues fixed at your doorstep.',
+  },
+  {
+    title: 'Dishes Not Drying / Heating Fault',
+    desc: 'Thermostat and heating element repaired with quality replacement parts.',
+  },
+  {
+    title: 'Door Lock / Leakage Issue',
+    desc: 'Door latch and gasket seal replacement done on-site.',
+  },
+  {
+    title: 'Unusual Noise / Vibration',
+    desc: 'Spray arm blockage and motor noise checked and resolved by experts.',
+  },
+  {
+    title: 'Siemens Installation & Demo',
+    desc: 'New Siemens built-in dishwasher installation with inlet, drain & electrical check.',
+  },
+];
+
+const reviews = [
+  {
+    name: 'Aditya Kulkarni',
+    area: 'Indiranagar, Bangalore',
+    text: 'Siemens iQ300 dishwasher error code resolved quickly. Technician also shared maintenance tips. Very good service.',
+  },
+  {
+    name: 'Shruti Desai',
+    area: 'HSR Layout, Bangalore',
+    text: 'Siemens dishwasher heating fault repaired with a quality part and 90 days warranty. Fair pricing.',
+  },
+  {
+    name: 'Rajesh Nair',
+    area: 'Koramangala, Bangalore',
+    text: 'Siemens built-in dishwasher installation done very professionally. Clean work and proper demo.',
+  },
+  {
+    name: 'Priya Nair',
+    area: 'Whitefield, Bangalore',
+    text: 'Faced a draining issue with my Siemens iQ500. Technician came on time, fixed it neatly and explained everything.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you service Siemens iQ series dishwashers in Bangalore?',
+    a: 'Yes, we service Siemens iQ100, iQ300, iQ500 and iQ700 models at your doorstep in Bangalore.',
+  },
+  {
+    q: 'What is the service charge for Siemens dishwasher repair?',
+    a: 'Doorstep inspection/service starts from ₹299. Parts and major repair cost are shared clearly before work starts.',
+  },
+  {
+    q: 'Do you provide warranty on Siemens dishwasher repair?',
+    a: 'Yes, up to 90 days service warranty* on repair work done (T&C apply).',
+  },
+  {
+    q: 'How fast can you visit?',
+    a: 'We aim for a doorstep visit within 60 mins* subject to location and technician availability.',
+  },
+  {
+    q: 'Do you install new Siemens dishwashers?',
+    a: 'Yes, we handle new Siemens dishwasher installation including inlet, drain and basic electrical checks.',
+  },
+];
+---
+
+<BrandLanding
+  brand={brand}
+  slug={slug}
+  heroDesc={heroDesc}
+  models={models}
+  issues={issues}
+  reviews={reviews}
+  faqs={faqs}
+/>

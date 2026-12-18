@@ -1,0 +1,557 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Review { name: string; area: string; text: string; }
+interface Issue { title: string; desc: string; }
+interface Faq { q: string; a: string; }
+interface Service { icon: string; title: string; desc: string; }
+
+interface Props {
+  brand: string;
+  slug: string;
+  heroDesc: string;
+  models: string[];
+  issues: Issue[];
+  services?: Service[];
+  reviews: Review[];
+  faqs: Faq[];
+  otherBrands?: { name: string; slug: string }[];
+}
+
+const {
+  brand,
+  slug,
+  heroDesc,
+  models,
+  issues,
+  services = [],
+  reviews,
+  faqs,
+} = Astro.props;
+
+const phone = '+917829925997';
+const WEB3FORMS_KEY = 'a596c71f-e862-4eaf-a7a5-287796b38d01';
+const heroImage = '/hero.jpg';
+
+const steps = [
+  {
+    num: '01',
+    title: `Book ${brand} Service`,
+    desc: `Fill the form, call 78299 25997 or WhatsApp us with your ${brand} model & issue.`,
+  },
+  {
+    num: '02',
+    title: 'Doorstep Visit in 60 Mins*',
+    desc: 'Our verified technician reaches your Bangalore location at your preferred slot.',
+  },
+  {
+    num: '03',
+    title: 'Inspection & Clear Estimate',
+    desc: `We diagnose the ${brand} fault and share a transparent estimate before starting any work.`,
+  },
+  {
+    num: '04',
+    title: 'Repair + 90 Days Warranty*',
+    desc: `On-site ${brand} repair with quality spare parts and 90 days service warranty* on work done.`,
+  },
+];
+
+const defaultServices: Service[] = [
+  {
+    icon: '🔧',
+    title: `${brand} Dishwasher Repair`,
+    desc: 'Drain issues, error codes, heating faults, door lock and pump failures fixed on-site.',
+  },
+  {
+    icon: '⚙️',
+    title: `${brand} Installation & Setup`,
+    desc: 'Built-in or freestanding unit installation with inlet, drain and electrical checks.',
+  },
+  {
+    icon: '🧾',
+    title: 'AMC & Periodic Servicing',
+    desc: 'Maintenance plans and deep cleaning to avoid breakdowns, scaling and bad odour.',
+  },
+  {
+    icon: '🧩',
+    title: 'Spare Parts Replacement',
+    desc: `Quality compatible spare parts for ${brand} dishwasher models.`,
+  },
+];
+
+const serviceList = services.length ? services : defaultServices;
+
+const areas = [
+  'Whitefield', 'Indiranagar', 'Koramangala', 'HSR Layout', 'BTM Layout',
+  'Jayanagar', 'JP Nagar', 'Electronic City', 'Marathahalli', 'Bellandur',
+  'Hebbal', 'Yelahanka', 'Rajajinagar', 'Malleshwaram', 'Bannerghatta Road',
+  'Sarjapur Road',
+];
+
+const pageUrl = `https://uniquickdishwashercare.in/${slug}-service`;
+---
+
+<Layout
+  title={`${brand} Dishwasher Service in Bangalore | 60 Mins Doorstep — Uniquick`}
+  description={`Doorstep ${brand} dishwasher service in Bangalore within 60 mins*. Repair, installation & maintenance from ₹299 with 90 days warranty*. Independent service provider.`}
+  canonical={pageUrl}
+>
+  <Header />
+
+  <main>
+    <!-- Service Schema -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": `${brand} Dishwasher Repair & Service`,
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "Uniquick Dishwasher Care",
+          "telephone": "+917829925997",
+          "areaServed": "Bangalore"
+        },
+        "areaServed": "Bangalore, Karnataka",
+        "description": heroDesc,
+        "url": pageUrl
+      })}
+    />
+
+    <!-- FAQ Schema -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      })}
+    />
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="trust-pills">
+            <span>⚡ Doorstep in 60 Mins*</span>
+            <span>🛡️ 90 Days Warranty*</span>
+          </div>
+
+          <h1><span class="blue-text">{brand}</span> Dishwasher Service in <span class="blue-text">Bangalore</span></h1>
+          <p class="brand-line">{brand} Repair • Installation • AMC Specialists</p>
+
+          <p class="hero-desc">
+            {heroDesc} Doorstep <strong>{brand} dishwasher service in Bangalore</strong> within 60 mins*
+            for home &amp; commercial units. Service starts from
+            <strong class="price">₹299</strong> with <strong>90 days warranty*</strong>.
+          </p>
+
+          <div class="hero-btns">
+            <a href={`tel:${phone}`} class="btn-blue">📞 Call Us</a>
+            <a href="#book" class="btn-red">📅 Book Now</a>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat">
+              <span class="stat-icon">⚡</span>
+              <div>
+                <strong>60 Mins*</strong>
+                <span>Doorstep Visit</span>
+              </div>
+            </div>
+            <div class="stat">
+              <span class="stat-icon">🛡️</span>
+              <div>
+                <strong>90 Days*</strong>
+                <span>Service Warranty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src={heroImage}
+            alt={`${brand} dishwasher repair technician in Bangalore — Uniquick Dishwasher Care`}
+            width="900"
+            height="360"
+            loading="eager"
+            onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';"
+          />
+          <div id="heroFallback" class="hero-fallback">
+            <span>🔧</span>
+            <strong>{brand} Dishwasher Care</strong>
+            <small>Doorstep Service • Bangalore</small>
+          </div>
+        </div>
+
+        <p class="hero-note">
+          *T&amp;C apply. 60-min visit subject to location &amp; availability. ₹299 is inspection/visit charge; parts extra.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. BOOKING FORM + ID -->
+    <section class="section form-section" id="book">
+      <div class="container">
+        <div class="form-card">
+          <div class="accent-bar"></div>
+          <div class="form-head">
+            <h2>Book <span class="blue-text">{brand}</span> Service in Bangalore</h2>
+            <p>Fill in your details below — our technician will call you back shortly.</p>
+          </div>
+
+          <form class="lead-form" id="serviceForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+            <input type="hidden" name="subject" value={`New ${brand} Dishwasher Service Request — Uniquick`} />
+            <input type="hidden" name="from_name" value="Uniquick Dishwasher Care Website" />
+            <input type="hidden" name="Brand" value={brand} />
+            <input type="hidden" name="Booking_ID" id="bookingIdInput" value="" />
+            <input type="hidden" name="redirect" id="redirectInput" value="" />
+            <input type="checkbox" name="botcheck" class="hidden-hp" tabindex="-1" autocomplete="off" />
+
+            <div class="grid">
+              <div class="field">
+                <label for="name">Your Name <span>*</span></label>
+                <input type="text" id="name" name="Name" required placeholder="Enter full name" />
+              </div>
+              <div class="field">
+                <label for="phone">Mobile Number <span>*</span></label>
+                <input type="tel" id="phone" name="Number" required pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile number" />
+              </div>
+              <div class="field">
+                <label for="pincode">Area Pincode <span>*</span></label>
+                <input type="text" id="pincode" name="Pincode" required pattern="[0-9]{6}" placeholder="6-digit pincode" />
+              </div>
+              <div class="field full">
+                <label for="address">Full Address <span>*</span></label>
+                <input type="text" id="address" name="Address" required placeholder="House / Flat / Area, Bangalore" />
+              </div>
+              <div class="field full">
+                <label for="msg">Problem / Model Details <small>(Optional)</small></label>
+                <textarea id="msg" name="Message" rows="2" placeholder={`e.g. ${brand} model number, not draining or error code`}></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Request Callback →</button>
+            <p class="form-note">🔒 By submitting, you agree to be contacted via call or WhatsApp for your service request.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMS -->
+    <section class="section section-soft" id="problems">
+      <div class="container">
+        <div class="section-head">
+          <h2>Common <span class="blue-text">{brand} Dishwasher Problems</span> We Fix</h2>
+          <p>Expert doorstep repair for all {brand} dishwasher models in Bangalore.</p>
+        </div>
+        <div class="problem-grid">
+          {issues.map((p) => (
+            <article class="problem-card">
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>How Our <span class="blue-text">{brand} Service</span> Works</h2>
+          <p>Simple 4-step doorstep process across Bangalore — fast, transparent and reliable.</p>
+        </div>
+
+        <div class="steps-grid">
+          {steps.map((s) => (
+            <div class="step-card">
+              <span class="step-num">{s.num}</span>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <p class="step-note">
+          *60-minute response subject to technician availability &amp; location. T&amp;C apply.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES + MODELS -->
+    <section class="section section-soft" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>{brand} Dishwasher <span class="blue-text">Services</span></h2>
+          <p>Complete repair, installation and maintenance support for {brand} units.</p>
+        </div>
+
+        <div class="models-box">
+          <h3>{brand} Models / Series We Service:</h3>
+          <div class="model-tags">
+            {models.map((m) => <span>{m}</span>)}
+          </div>
+        </div>
+
+        <div class="service-grid">
+          {serviceList.map((s) => (
+            <div class="service-item">
+              <h3>{s.icon} {s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY CHOOSE US -->
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Choose Uniquick for <span class="blue-text">{brand}</span></h2>
+          <p>Trusted doorstep {brand} dishwasher service across Bangalore.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-item">
+            <span class="why-icon">⚡</span>
+            <h3>60 Mins* Doorstep</h3>
+            <p>Fast technician response for {brand} dishwasher issues across Bangalore.</p>
+          </div>
+          <div class="why-item">
+            <span class="why-icon">🛠️</span>
+            <h3>Experienced Technicians</h3>
+            <p>Hands-on experience with {brand} home &amp; commercial dishwasher systems.</p>
+          </div>
+          <div class="why-item">
+            <span class="why-icon">💰</span>
+            <h3>Transparent Estimate</h3>
+            <p>Clear diagnosis and upfront estimate before any {brand} repair starts.</p>
+          </div>
+          <div class="why-item">
+            <span class="why-icon">🛡️</span>
+            <h3>90 Days Warranty*</h3>
+            <p>Service warranty on repair work done with quality spare parts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. REVIEWS / FEEDBACK -->
+    <section class="section section-soft" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>What Our <span class="blue-text">Customers Say</span></h2>
+          <p>Real feedback from {brand} dishwasher service customers in Bangalore.</p>
+        </div>
+
+        <div class="reviews-grid">
+          {reviews.map((r) => (
+            <article class="review-card">
+              <div class="stars" aria-label="5 star rating">★★★★★</div>
+              <p class="review-text">“{r.text}”</p>
+              <div class="reviewer">
+                <strong>{r.name}</strong>
+                <span>{r.area} • {brand} Customer</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AREAS -->
+    <section class="section" id="areas">
+      <div class="container">
+        <div class="section-head">
+          <h2>{brand} Service Areas in <span class="blue-text">Bangalore</span></h2>
+          <p>Doorstep {brand} dishwasher service available across major Bangalore localities.</p>
+        </div>
+        <div class="area-tags">
+          {areas.map((a) => <span>{a}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="section section-soft" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>{brand} Dishwasher <span class="blue-text">FAQs</span></h2>
+          <p>Common questions about {brand} dishwasher service in Bangalore.</p>
+        </div>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. BRAND DISCLAIMER -->
+    <section class="disc-wrap">
+      <div class="container">
+        <div class="strong-disclaimer">
+          <strong>⚠️ DISCLAIMER:</strong>
+          <span>
+            Uniquick Dishwasher Care is an <strong>independent service provider</strong>.
+            We are <strong>NOT affiliated, authorized, sponsored, or endorsed</strong> by {brand}
+            or any other brand. Brand names and trademarks belong to their respective owners
+            and are used strictly for identification purposes only.
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.getElementById('serviceForm') as HTMLFormElement | null;
+  const bookingInput = document.getElementById('bookingIdInput') as HTMLInputElement | null;
+  const redirectInput = document.getElementById('redirectInput') as HTMLInputElement | null;
+
+  if (form && bookingInput && redirectInput) {
+    form.addEventListener('submit', () => {
+      const nowPart = Date.now().toString().slice(-6);
+      const randPart = Math.floor(1000 + Math.random() * 9000);
+      const bookingId = `UDC-${nowPart}-${randPart}`;
+      bookingInput.value = bookingId;
+      sessionStorage.setItem('lastBookingId', bookingId);
+      redirectInput.value = `${window.location.origin}/thank-you?id=${bookingId}`;
+    });
+  }
+</script>
+
+<style>
+  .blue-text { color: #0b63d6; }
+
+  /* HERO */
+  .hero { background: #f8fafc; padding: 12px 0 18px; }
+  .hero-content { margin-bottom: 12px; }
+  .trust-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .trust-pills span { background: #dbeafe; color: #1e3a8a; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+  .hero-content h1 { font-size: clamp(1.35rem, 4.8vw, 1.88rem); margin-bottom: 4px; color: var(--dark); line-height: 1.18; font-weight: 800; }
+  .brand-line { font-size: 0.85rem !important; font-weight: 700; color: #0b63d6 !important; margin-bottom: 8px !important; }
+  .hero-desc { color: var(--text); font-size: 0.88rem; line-height: 1.55; margin-bottom: 12px; text-align: justify; text-justify: inter-word; }
+  .price { display: inline-block; font-size: 1.22rem; font-weight: 900; color: #0b63d6; animation: priceBlink 1.2s ease-in-out infinite; }
+  @keyframes priceBlink {
+    0%, 100% { opacity: 1; transform: scale(1); text-shadow: 0 0 6px rgba(11, 99, 214, 0.35); }
+    50% { opacity: 0.45; transform: scale(1.06); text-shadow: 0 0 0 rgba(11, 99, 214, 0); }
+  }
+  .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .btn-blue { background: #1e3a8a; color: #fff; padding: 11px; font-size: 0.92rem; font-weight: 700; border-radius: 9px; text-align: center; box-shadow: 0 5px 14px rgba(30, 58, 138, 0.28); }
+  .btn-red { background: #dc2626; color: #fff; padding: 11px; font-size: 0.92rem; font-weight: 700; border-radius: 9px; text-align: center; }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .stat-icon { font-size: 1.15rem; }
+  .stat strong { display: block; font-size: 0.88rem; font-weight: 800; color: var(--dark); line-height: 1.2; }
+  .stat span { font-size: 0.68rem; color: var(--muted); }
+  .hero-media { position: relative; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); background: linear-gradient(135deg, #0b63d6 0%, #084a9e 100%); margin-top: 6px; height: 175px; }
+  .hero-media img { width: 100%; height: 175px; object-fit: cover; display: block; }
+  .hero-fallback { display: none; height: 175px; color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+  .hero-fallback span { font-size: 1.8rem; }
+  .hero-note { margin-top: 8px; font-size: 0.66rem !important; color: var(--muted) !important; line-height: 1.3 !important; }
+
+  /* FORM */
+  .form-section { padding: 18px 0 40px; background: #f8fafc; }
+  .form-card { max-width: 650px; margin: 0 auto; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px 18px; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08); position: relative; overflow: hidden; }
+  .accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: #0b63d6; }
+  .form-head { text-align: center; margin-bottom: 14px; }
+  .form-head h2 { font-size: clamp(1.22rem, 4vw, 1.55rem); color: var(--dark); font-weight: 800; margin-bottom: 4px; }
+  .form-head p { font-size: 0.85rem; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 0.82rem; font-weight: 700; color: var(--dark); }
+  label span { color: #dc2626; }
+  label small { font-weight: 500; color: var(--muted); }
+  input, textarea { font-family: inherit; font-size: 0.92rem; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: var(--text); outline: none; width: 100%; }
+  input:focus, textarea:focus { border-color: #0b63d6; background: #fff; box-shadow: 0 0 0 3px rgba(11, 99, 214, 0.15); }
+  .submit-btn { width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 10px; background: #0b63d6; color: #fff; font-size: 0.98rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(11, 99, 214, 0.32); }
+  .submit-btn:hover { background: #084a9e; }
+  .form-note { margin-top: 9px; font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.4; }
+  .hidden-hp { display: none; }
+
+  /* PROBLEMS */
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .problem-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; transition: transform 0.16s, box-shadow 0.16s; }
+  .problem-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .problem-card h3 { font-size: 0.96rem; color: var(--dark); margin-bottom: 4px; font-weight: 800; }
+  .problem-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+  /* HOW IT WORKS */
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step-card { background: #fff; border: 1px solid var(--border); border-top: 4px solid #0b63d6; border-radius: 12px; padding: 16px 14px; }
+  .step-num { display: inline-block; font-size: 0.76rem; font-weight: 900; color: #0b63d6; background: #dbeafe; padding: 3px 9px; border-radius: 99px; margin-bottom: 9px; }
+  .step-card h3 { font-size: 0.96rem; color: var(--dark); margin-bottom: 5px; font-weight: 800; }
+  .step-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+  .step-note { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 14px; }
+
+  /* SERVICES & MODELS */
+  .models-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .models-box h3 { font-size: 0.95rem; margin-bottom: 10px; color: var(--dark); font-weight: 800; }
+  .model-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .model-tags span { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
+  .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .service-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; }
+  .service-item h3 { font-size: 0.96rem; margin-bottom: 4px; color: var(--dark); font-weight: 800; }
+  .service-item p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+  /* WHY US */
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .why-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .why-icon { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+  .why-item h3 { font-size: 0.95rem; margin-bottom: 4px; color: var(--dark); font-weight: 800; }
+  .why-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+  /* REVIEWS */
+  .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .review-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04); }
+  .stars { color: #f59e0b; font-size: 1.02rem; letter-spacing: 2px; margin-bottom: 7px; }
+  .review-text { font-size: 0.88rem; color: var(--text); line-height: 1.55; margin-bottom: 10px; }
+  .reviewer strong { display: block; font-size: 0.86rem; color: var(--dark); }
+  .reviewer span { font-size: 0.72rem; color: var(--muted); }
+
+  /* AREAS */
+  .area-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .area-tags span { background: #fff; border: 1px solid var(--border); color: #1e3a8a; font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 99px; }
+
+  /* FAQ */
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .faq-item summary { font-weight: 700; cursor: pointer; color: var(--dark); font-size: 0.92rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: #0b63d6; font-weight: 800; }
+  .faq-item[open] summary::after { content: '−'; }
+  .faq-item p { color: var(--muted); font-size: 0.86rem; margin-top: 8px; line-height: 1.5; }
+
+  /* DISCLAIMER */
+  .disc-wrap { background: #f8fafc; padding: 0 0 32px; }
+  .strong-disclaimer { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.45); border-left: 5px solid #f59e0b; border-radius: 10px; padding: 14px 16px; color: #1e293b; font-size: 0.84rem; line-height: 1.55; }
+  .strong-disclaimer strong { color: #b45309; }
+  .strong-disclaimer span strong { color: #0f172a; text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .steps-grid, .why-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .grid, .problem-grid, .service-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .steps-grid, .why-grid { grid-template-columns: 1fr; }
+  }
+</style>

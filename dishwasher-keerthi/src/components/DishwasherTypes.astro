@@ -1,0 +1,155 @@
+---
+const phone = '+917829925997';
+---
+
+<section class="section section-soft" id="types">
+  <div class="container">
+    <div class="section-head">
+      <h2>Home &amp; <span class="blue-text">Commercial Dishwasher</span> Service</h2>
+      <p>We service both residential built-in/freestanding units and heavy-duty commercial dishwashers in Bangalore.</p>
+    </div>
+
+    <div class="types-grid">
+      <!-- Home -->
+      <article class="type-card">
+        <div class="type-badge home">🏠 Home Dishwashers</div>
+        <h3>Residential Dishwasher Repair &amp; Installation</h3>
+        <p>
+          Built-in and freestanding dishwashers for apartments and villas across Bangalore.
+          We handle error codes, draining issues, heating faults, door locks and new installations.
+        </p>
+        <ul class="brand-tags">
+          <li>IFB</li>
+          <li>Bosch</li>
+          <li>Siemens</li>
+          <li>LG</li>
+          <li>Samsung</li>
+          <li>Faber</li>
+          <li>KAFF</li>
+          <li>Hafele</li>
+          <li>AmazonBasics</li>
+          <li>Voltas Beko</li>
+        </ul>
+        <a href={`tel:${phone}`} class="type-btn">📞 Call for Home Service</a>
+      </article>
+
+      <!-- Commercial -->
+      <article class="type-card commercial">
+        <div class="type-badge comm">🍽️ Commercial Dishwashers</div>
+        <h3>Restaurant, Hotel &amp; Café Dishwasher Service</h3>
+        <p>
+          High-load commercial dishwasher repair for restaurants, cloud kitchens, cafés and hotels.
+          Hood-type, rack conveyor &amp; undercounter units serviced by experienced technicians.
+        </p>
+        <ul class="brand-tags">
+          <li>Winterhalter</li>
+          <li>Electrolux Professional</li>
+          <li>Hobart-type Units</li>
+          <li>Undercounter</li>
+          <li>Hood Type</li>
+          <li>Rack Conveyor</li>
+          <li>Glasswashers</li>
+        </ul>
+        <a href="#book" class="type-btn">📅 Book Commercial Inspection</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blue-text { color: #0b63d6; }
+
+  .types-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .type-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .type-card.commercial {
+    border-top: 4px solid #0b63d6;
+  }
+
+  .type-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+
+  .type-badge.home {
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+
+  .type-badge.comm {
+    background: #0b63d6;
+    color: #fff;
+  }
+
+  .type-card h3 {
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+
+  .type-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .brand-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .brand-tags li {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+
+  .type-btn {
+    margin-top: auto;
+    text-align: center;
+    background: #1e3a8a;
+    color: #fff;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .type-btn:hover {
+    background: #0b63d6;
+  }
+
+  @media (max-width: 780px) {
+    .types-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>

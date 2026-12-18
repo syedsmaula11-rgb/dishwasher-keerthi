@@ -1,0 +1,105 @@
+---
+const services = [
+  {
+    icon: '🔧',
+    title: 'Dishwasher Repair',
+    desc: 'Quick diagnosis and repair for common dishwasher faults — no water, no drain, error codes, unusual noise and more.',
+  },
+  {
+    icon: '⚙️',
+    title: 'Installation & Setup',
+    desc: 'Professional installation of new home and commercial dishwashers with basic plumbing and electrical checks.',
+  },
+  {
+    icon: '🧾',
+    title: 'AMC & Maintenance',
+    desc: 'Annual maintenance contracts and periodic servicing to keep your dishwasher running smoothly.',
+  },
+  {
+    icon: '💧',
+    title: 'Drain & Pump Issues',
+    desc: 'Blocked drain, weak spray, pump failures and water leakage problems fixed by experienced technicians.',
+  },
+  {
+    icon: '🔥',
+    title: 'Heating & Drying Fix',
+    desc: 'Water not heating, poor drying or faulty thermostats — repaired using quality replacement parts.',
+  },
+  {
+    icon: '🧩',
+    title: 'Spare Parts Replacement',
+    desc: 'Genuine and compatible spare parts for Winterhalter, IFB, Electrolux and other major brands.',
+  },
+];
+---
+
+<section class="section section-soft" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Dishwasher Services in Bangalore</h2>
+      <p>
+        From minor faults to full repairs — we handle both home and commercial
+        dishwashers across Bangalore.
+      </p>
+    </div>
+
+    <div class="cards">
+      {services.map((s) => (
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">{s.icon}</div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .card-icon {
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    margin-bottom: 6px;
+  }
+
+  .card p {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 560px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

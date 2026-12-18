@@ -1,0 +1,240 @@
+---
+const WEB3FORMS_KEY = 'a596c71f-e862-4eaf-a7a5-287796b38d01';
+---
+
+<section class="section form-section" id="book">
+  <div class="container">
+    <div class="form-card">
+      <div class="accent-bar"></div>
+
+      <div class="form-head">
+        <h2>Book Dishwasher Service in <span class="blue-text">Bangalore</span></h2>
+        <p>Fill in your details below — our technician will call you back shortly.</p>
+      </div>
+
+      <form class="lead-form" id="serviceForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+        <input type="hidden" name="subject" value="New Dishwasher Service Request — Uniquick" />
+        <input type="hidden" name="from_name" value="Uniquick Dishwasher Care Website" />
+
+        <!-- Booking ID (JS se auto-fill hoga, email + thank-you page dono jagah jayega) -->
+        <input type="hidden" name="Booking_ID" id="bookingIdInput" value="" />
+        <!-- Redirect to Thank You Page -->
+        <input type="hidden" name="redirect" id="redirectInput" value="" />
+
+        <input type="checkbox" name="botcheck" class="hidden-hp" tabindex="-1" autocomplete="off" />
+
+        <div class="grid">
+          <div class="field">
+            <label for="name">Your Name <span>*</span></label>
+            <input type="text" id="name" name="Name" required placeholder="Enter full name" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile Number <span>*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="Number"
+              required
+              pattern="[0-9+ ]{10,15}"
+              placeholder="10-digit mobile number"
+            />
+          </div>
+
+          <div class="field">
+            <label for="pincode">Area Pincode <span>*</span></label>
+            <input
+              type="text"
+              id="pincode"
+              name="Pincode"
+              required
+              pattern="[0-9]{6}"
+              placeholder="6-digit pincode"
+            />
+          </div>
+
+          <div class="field full">
+            <label for="address">Full Address <span>*</span></label>
+            <input
+              type="text"
+              id="address"
+              name="Address"
+              required
+              placeholder="House / Flat / Area, Bangalore"
+            />
+          </div>
+
+          <div class="field full">
+            <label for="msg">Problem / Brand Details <small>(Optional)</small></label>
+            <textarea
+              id="msg"
+              name="Message"
+              rows="2"
+              placeholder="e.g. IFB / Bosch / Winterhalter, not draining or error code"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Request Callback →
+        </button>
+
+        <p class="form-note">
+          🔒 By submitting, you agree to be contacted via call or WhatsApp for your service request.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('serviceForm') as HTMLFormElement | null;
+  const bookingInput = document.getElementById('bookingIdInput') as HTMLInputElement | null;
+  const redirectInput = document.getElementById('redirectInput') as HTMLInputElement | null;
+
+  if (form && bookingInput && redirectInput) {
+    form.addEventListener('submit', () => {
+      // Unique Booking ID generate: UDC-XXXXXX-XXXX
+      const nowPart = Date.now().toString().slice(-6);
+      const randPart = Math.floor(1000 + Math.random() * 9000);
+      const bookingId = `UDC-${nowPart}-${randPart}`;
+
+      bookingInput.value = bookingId;
+      sessionStorage.setItem('lastBookingId', bookingId);
+
+      // Works on both localhost and live domain automatically
+      const baseUrl = window.location.origin;
+      redirectInput.value = `${baseUrl}/thank-you?id=${bookingId}`;
+    });
+  }
+</script>
+
+<style>
+  .form-section {
+    padding: 14px 0 40px;
+    background: #f8fafc;
+  }
+
+  .form-card {
+    max-width: 650px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px 18px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .accent-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: #0b63d6;
+  }
+
+  .form-head {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .blue-text {
+    color: #0b63d6;
+  }
+
+  .form-head h2 {
+    font-size: clamp(1.22rem, 4vw, 1.55rem);
+    color: var(--dark);
+    margin-bottom: 4px;
+    font-weight: 800;
+  }
+
+  .form-head p {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  label span { color: #dc2626; }
+  label small { font-weight: 500; color: var(--muted); }
+
+  input,
+  textarea {
+    font-family: inherit;
+    font-size: 0.92rem;
+    padding: 9px 11px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--text);
+    outline: none;
+    width: 100%;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+
+  input::placeholder,
+  textarea::placeholder { color: #94a3b8; }
+
+  input:focus,
+  textarea:focus {
+    border-color: #0b63d6;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(11, 99, 214, 0.15);
+  }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #0b63d6;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(11, 99, 214, 0.32);
+    transition: transform 0.15s, background 0.15s;
+  }
+
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:hover { background: #084a9e; }
+
+  .form-note {
+    margin-top: 9px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .hidden-hp { display: none; }
+
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; gap: 9px; }
+    .form-card { padding: 18px 15px 15px; border-radius: 14px; }
+    .form-section { padding: 10px 0 32px; }
+  }
+</style>

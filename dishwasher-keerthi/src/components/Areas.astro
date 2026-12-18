@@ -1,0 +1,66 @@
+---
+const areas = [
+  'Whitefield',
+  'Indiranagar',
+  'Koramangala',
+  'HSR Layout',
+  'BTM Layout',
+  'Jayanagar',
+  'JP Nagar',
+  'Electronic City',
+  'Marathahalli',
+  'Bellandur',
+  'Hebbal',
+  'Yelahanka',
+  'Rajajinagar',
+  'Malleshwaram',
+  'Bannerghatta Road',
+  'Sarjapur Road',
+  'KR Puram',
+  'Banashankari',
+  'Yeshwanthpur',
+  'Peenya',
+];
+---
+
+<section class="section" id="areas">
+  <div class="container">
+    <div class="section-head">
+      <h2>Areas We Serve in Bangalore</h2>
+      <p>
+        Dishwasher repair and maintenance service available across these Bangalore
+        locations and nearby areas.
+      </p>
+    </div>
+
+    <div class="area-tags">
+      {areas.map((a) => <span class="tag">{a}</span>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .area-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .tag {
+    background: var(--bg-soft);
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 7px 16px;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 560px) {
+    .tag {
+      font-size: 0.82rem;
+      padding: 6px 13px;
+    }
+  }
+</style>

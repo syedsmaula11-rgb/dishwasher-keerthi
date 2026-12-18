@@ -1,0 +1,134 @@
+---
+const faqs = [
+  {
+    q: 'Which dishwasher brands do you repair in Bangalore?',
+    a: 'We service Winterhalter, IFB, Electrolux, Bosch, Siemens, LG and other major dishwasher brands — both home and commercial units.',
+  },
+  {
+    q: 'Do you provide same-day dishwasher service?',
+    a: 'Same-day or next-day visits are available in many Bangalore areas depending on technician availability. Call us to confirm the earliest slot.',
+  },
+  {
+    q: 'Do you repair commercial dishwashers?',
+    a: 'Yes, we service commercial dishwashers including Winterhalter and Electrolux units used in restaurants, cafes, hotels and commercial kitchens in Bangalore.',
+  },
+  {
+    q: 'How much does dishwasher repair cost?',
+    a: 'The cost depends on the fault and required parts. We inspect the unit and share a clear estimate before starting any repair work.',
+  },
+  {
+    q: 'Do you offer AMC or maintenance plans?',
+    a: 'Yes, periodic maintenance and AMC options are available for both home and commercial dishwashers. Contact us for details.',
+  },
+  {
+    q: 'Are you an authorized brand service center?',
+    a: 'No. Uniquick Dishwasher Care is an independent service provider. We are not affiliated with or authorized by any dishwasher brand. Brand names are used only to describe the equipment we service.',
+  },
+  {
+    q: 'How can I book a service?',
+    a: 'Call 78299 25997, message us on WhatsApp, or fill the callback form on this page and our team will contact you shortly.',
+  },
+];
+---
+
+<section class="section section-soft" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+      <p>Common questions about our dishwasher repair service in Bangalore.</p>
+    </div>
+
+    <div class="faq-list">
+      {faqs.map((f) => (
+        <details class="faq-item">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which dishwasher brands do you repair in Bangalore?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We service Winterhalter, IFB, Electrolux, Bosch, Siemens, LG and other major dishwasher brands."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide same-day dishwasher service?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Same-day or next-day visits are available in many Bangalore areas depending on technician availability."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you repair commercial dishwashers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, we service commercial dishwashers including Winterhalter and Electrolux units in Bangalore."
+        }
+      }
+    ]
+  })}
+/>
+
+<style>
+  .faq-list {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+  }
+
+  .faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--dark);
+    list-style: none;
+    position: relative;
+    padding-right: 24px;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 1.2rem;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    color: var(--muted);
+    font-size: 0.93rem;
+    margin-top: 10px;
+  }
+</style>

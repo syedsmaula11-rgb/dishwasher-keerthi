@@ -1,0 +1,146 @@
+---
+const problems = [
+  {
+    icon: '💧',
+    title: 'Dishwasher Not Draining',
+    desc: 'Blocked drain pipe, clogged filter or faulty drain pump — fixed at doorstep across Bangalore.',
+  },
+  {
+    icon: '🔌',
+    title: 'Not Starting / No Power',
+    desc: 'Power board, door latch switch, control panel or fuse issues diagnosed and repaired quickly.',
+  },
+  {
+    icon: '⚠️',
+    title: 'Error Codes on Display',
+    desc: 'IFB, Bosch, LG, Samsung, Siemens, Faber & KAFF error codes (E1, E2, E4, E15, E24 etc.) fixed.',
+  },
+  {
+    icon: '🚿',
+    title: 'Water Leakage / Door Issue',
+    desc: 'Door gasket seal, hose leak, overfilling or door lock failure — repaired with quality parts.',
+  },
+  {
+    icon: '🔥',
+    title: 'Dishes Not Drying / Heating Fault',
+    desc: 'Water not heating, poor drying or thermostat/heating element failure repaired by experts.',
+  },
+  {
+    icon: '🔊',
+    title: 'Unusual Noise / Weak Spray',
+    desc: 'Spray arm blockage, worn bearings or motor noise — inspected and resolved on-site.',
+  },
+  {
+    icon: '🧼',
+    title: 'Poor Cleaning / Residue',
+    desc: 'Hard water scaling, detergent dispenser or filter blockage causing dirty dishes — deep cleaned.',
+  },
+  {
+    icon: '⚙️',
+    title: 'Installation & Demo',
+    desc: 'New built-in or freestanding dishwasher installation with inlet, drain & electrical setup.',
+  },
+];
+---
+
+<section class="section section-soft" id="problems">
+  <div class="container">
+    <div class="section-head">
+      <h2>Common <span class="blue-text">Dishwasher Problems</span> We Fix</h2>
+      <p>
+        Facing issues with your home or commercial dishwasher? We repair all major faults
+        at your doorstep in Bangalore.
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      {problems.map((p) => (
+        <article class="problem-card">
+          <div class="problem-icon" aria-hidden="true">{p.icon}</div>
+          <div>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="problem-cta">
+      <p>Is your dishwasher showing a different issue?</p>
+      <a href="#book" class="btn btn-primary">Book Doorstep Service →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blue-text { color: #0b63d6; }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .problem-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.16s, box-shadow 0.16s;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: rgba(11, 99, 214, 0.35);
+  }
+
+  .problem-icon {
+    font-size: 1.5rem;
+    background: #eff6ff;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .problem-card h3 {
+    font-size: 0.98rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+    font-weight: 800;
+  }
+
+  .problem-card p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .problem-cta {
+    margin-top: 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .problem-cta p {
+    font-size: 0.94rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    .problem-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+</style>

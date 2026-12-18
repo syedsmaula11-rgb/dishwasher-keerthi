@@ -1,0 +1,270 @@
+---
+const phone = '+917829925997';
+const wa = 'https://wa.me/917829925997?text=Hi%2C%20I%20need%20dishwasher%20repair%20service%20in%20Bangalore';
+const devWa = 'https://wa.me/917019766828?text=Hi%20Team%20Wolf%2C%20website%20ke%20liye%20contact%20karna%20tha';
+const year = new Date().getFullYear();
+
+const topKeywords = [
+  'Dishwasher Repair Bangalore',
+  'Dishwasher Service Near Me',
+  'IFB Dishwasher Repair Bangalore',
+  'Bosch Dishwasher Service Bangalore',
+  'Winterhalter Dishwasher Repair',
+  'Electrolux Commercial Dishwasher Service',
+  'LG Dishwasher Repair Bangalore',
+  'Samsung Dishwasher Service Bangalore',
+  'Siemens Dishwasher Error Code Fix',
+  'Faber Dishwasher Repair Bangalore',
+  'KAFF Dishwasher Service',
+  'Hafele Dishwasher Installation',
+  'Voltas Beko Dishwasher Repair',
+  'AmazonBasics Dishwasher Service',
+  'Doorstep Dishwasher Repair 60 Mins',
+  'Commercial Dishwasher Repair Bangalore',
+  'Dishwasher Not Draining Fix',
+  'Dishwasher Installation Bangalore',
+];
+---
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h3>Uniquick Dishwasher Care</h3>
+      <p>
+        Doorstep dishwasher repair, installation and maintenance service in Bangalore.
+        Winterhalter, IFB, Electrolux and other major brands.
+      </p>
+      <p class="top-credit">
+        Developed by
+        <a href={devWa} target="_blank" rel="noopener" class="wolf-link">Team Wolf</a>
+      </p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#problems">Problems We Fix</a></li>
+        <li><a href="/#how-it-works">How It Works</a></li>
+        <li><a href="/#book">Book Service</a></li>
+        <li><a href="/#areas">Areas</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms &amp; Conditions</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/disclosure">Disclosure</a></li>
+        <li><a href="/refund-policy">Refund Policy</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href={`tel:${phone}`}>📞 78299 25997</a></li>
+        <li><a href={wa} target="_blank" rel="noopener">💬 WhatsApp</a></li>
+        <li>Bangalore, Karnataka</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- High-Search Keywords Strip (SEO) -->
+  <div class="container">
+    <div class="seo-keywords">
+      <h4>Popular Searches — Dishwasher Service in Bangalore</h4>
+      <div class="kw-tags">
+        {topKeywords.map((kw) => (
+          <span>{kw}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Strong Disclaimer Box -->
+  <div class="container">
+    <div class="strong-disclaimer">
+      <strong>⚠️ DISCLAIMER:</strong>
+      <span>
+        Uniquick Dishwasher Care is an <strong>independent service provider</strong>.
+        We are <strong>NOT affiliated, authorized, sponsored, or endorsed</strong> by
+        Winterhalter, IFB, Electrolux, or any other dishwasher brand. All brand names,
+        logos, and trademarks belong to their respective owners and are used strictly
+        for identification purposes only.
+      </span>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {year} Uniquick Dishwasher Care. All rights reserved.</p>
+    <p class="dev-credit">
+      Developed by
+      <a href={devWa} target="_blank" rel="noopener" class="wolf-link">Team Wolf</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--dark);
+    color: #cbd5e1;
+    padding: 44px 0 0;
+    margin-top: 0;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 28px;
+    padding-bottom: 24px;
+  }
+
+  .footer h3,
+  .footer h4 {
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .footer p {
+    font-size: 0.92rem;
+    color: #94a3b8;
+    margin-bottom: 10px;
+  }
+
+  .top-credit {
+    margin-top: 12px;
+    font-size: 0.84rem !important;
+    color: #94a3b8;
+  }
+
+  .footer ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.93rem;
+  }
+
+  .footer a:hover {
+    color: #fff;
+  }
+
+  /* SEO Keywords Strip */
+  .seo-keywords {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 0 20px;
+    margin-bottom: 4px;
+  }
+
+  .seo-keywords h4 {
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .kw-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .kw-tags span {
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+
+  /* Strong Disclaimer Box */
+  .strong-disclaimer {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-left: 5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    color: #f8fafc;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .strong-disclaimer strong {
+    color: #fbbf24;
+    font-weight: 800;
+  }
+
+  .strong-disclaimer span strong {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 20px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-align: center;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .dev-credit {
+    color: #94a3b8;
+    font-size: 0.82rem !important;
+  }
+
+  .wolf-link {
+    color: #38bdf8;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    animation: wolfBlinkFooter 1.3s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes wolfBlinkFooter {
+    0%, 100% {
+      opacity: 1;
+      text-shadow: 0 0 6px rgba(56, 189, 248, 0.9), 0 0 14px rgba(56, 189, 248, 0.5);
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      text-shadow: 0 0 2px rgba(56, 189, 248, 0.2);
+      transform: scale(1.04);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .strong-disclaimer {
+      font-size: 0.85rem;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+  }
+</style>

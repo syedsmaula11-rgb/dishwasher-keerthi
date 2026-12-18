@@ -1,0 +1,99 @@
+---
+import BrandLanding from '../components/BrandLanding.astro';
+
+const brand = 'KAFF';
+const slug = 'kaff';
+const heroDesc = 'Expert KAFF dishwasher repair and installation in Bangalore. We fix drain issues, error codes, heating faults, door lock problems and handle new installations.';
+
+const models = [
+  'KAFF Built-In Dishwashers',
+  'KAFF Freestanding',
+  'KAFF 60cm Series',
+  'KAFF Dishwasher Drawer',
+  'KAFF Premium Series',
+  'KAFF 14 Place Settings',
+];
+
+const issues = [
+  {
+    title: 'KAFF Dishwasher Not Draining',
+    desc: 'Blocked filter, drain pump or kinked drain hose fixed at your doorstep.',
+  },
+  {
+    title: 'KAFF Error Code Display',
+    desc: 'Diagnosing control panel error codes and sensor faults quickly.',
+  },
+  {
+    title: 'Dishes Not Drying / Heating Fault',
+    desc: 'Heating element and thermostat issues repaired with quality spare parts.',
+  },
+  {
+    title: 'Door Lock / Water Leakage',
+    desc: 'Door gasket and latch replacement done quickly on-site.',
+  },
+  {
+    title: 'Not Starting / Power Issue',
+    desc: 'Power board and control panel troubleshooting by trained technicians.',
+  },
+  {
+    title: 'KAFF Installation & Demo',
+    desc: 'New KAFF built-in or freestanding dishwasher installation and setup.',
+  },
+];
+
+const reviews = [
+  {
+    name: 'Vikram Singh',
+    area: 'Bellandur, Bangalore',
+    text: 'KAFF built-in dishwasher door lock issue fixed at doorstep. Technician was knowledgeable and explained the fix clearly.',
+  },
+  {
+    name: 'Divya Rao',
+    area: 'Yelahanka, Bangalore',
+    text: 'Booked KAFF dishwasher service — quick visit, clear estimate before repair and neat work. Happy with the doorstep support.',
+  },
+  {
+    name: 'Manoj Kumar',
+    area: 'Electronic City, Bangalore',
+    text: 'My KAFF dishwasher was not draining water. Fixed in a single visit with 90 days warranty. Recommended!',
+  },
+  {
+    name: 'Shruti Desai',
+    area: 'HSR Layout, Bangalore',
+    text: 'New KAFF dishwasher installation and demo was handled very professionally. Clean plumbing setup and proper explanation.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you repair KAFF built-in dishwashers in Bangalore?',
+    a: 'Yes, we service KAFF built-in, freestanding and drawer models at your doorstep across Bangalore.',
+  },
+  {
+    q: 'What is the visit charge for KAFF dishwasher service?',
+    a: 'Doorstep inspection/service starts from ₹299. Parts and major repair cost are quoted clearly before work begins.',
+  },
+  {
+    q: 'Do you provide warranty on KAFF dishwasher repair?',
+    a: 'Yes, up to 90 days service warranty* on repair work done (T&C apply).',
+  },
+  {
+    q: 'How fast can a technician visit?',
+    a: 'We aim for doorstep service within 60 mins* subject to location and technician availability.',
+  },
+  {
+    q: 'Do you handle new KAFF dishwasher installation?',
+    a: 'Yes, we handle new KAFF dishwasher installation with inlet, drain and basic electrical checks.',
+  },
+];
+---
+
+<BrandLanding
+  brand={brand}
+  slug={slug}
+  heroDesc={heroDesc}
+  models={models}
+  issues={issues}
+  reviews={reviews}
+  faqs={faqs}
+/>
