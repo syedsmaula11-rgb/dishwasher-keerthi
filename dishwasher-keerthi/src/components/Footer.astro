@@ -3,27 +3,6 @@ const phone = '+917829925997';
 const wa = 'https://wa.me/917829925997?text=Hi%2C%20I%20need%20dishwasher%20repair%20service%20in%20Bangalore';
 const devWa = 'https://wa.me/917019766828?text=Hi%20Team%20Wolf%2C%20website%20ke%20liye%20contact%20karna%20tha';
 const year = new Date().getFullYear();
-
-const topKeywords = [
-  'Dishwasher Repair Bangalore',
-  'Dishwasher Service Near Me',
-  'IFB Dishwasher Repair Bangalore',
-  'Bosch Dishwasher Service Bangalore',
-  'Winterhalter Dishwasher Repair',
-  'Electrolux Commercial Dishwasher Service',
-  'LG Dishwasher Repair Bangalore',
-  'Samsung Dishwasher Service Bangalore',
-  'Siemens Dishwasher Error Code Fix',
-  'Faber Dishwasher Repair Bangalore',
-  'KAFF Dishwasher Service',
-  'Hafele Dishwasher Installation',
-  'Voltas Beko Dishwasher Repair',
-  'AmazonBasics Dishwasher Service',
-  'Doorstep Dishwasher Repair 60 Mins',
-  'Commercial Dishwasher Repair Bangalore',
-  'Dishwasher Not Draining Fix',
-  'Dishwasher Installation Bangalore',
-];
 ---
 
 <footer class="footer">
@@ -74,20 +53,8 @@ const topKeywords = [
     </div>
   </div>
 
-  <!-- High-Search Keywords Strip (SEO) -->
-  <div class="container">
-    <div class="seo-keywords">
-      <h4>Popular Searches — Dishwasher Service in Bangalore</h4>
-      <div class="kw-tags">
-        {topKeywords.map((kw) => (
-          <span>{kw}</span>
-        ))}
-      </div>
-    </div>
-  </div>
-
   <!-- Strong Disclaimer Box -->
-  <div class="container">
+  <div class="container disc-wrap">
     <div class="strong-disclaimer">
       <strong>⚠️ DISCLAIMER:</strong>
       <span>
@@ -121,7 +88,8 @@ const topKeywords = [
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 28px;
-    padding-bottom: 24px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .footer h3,
@@ -154,33 +122,8 @@ const topKeywords = [
     color: #fff;
   }
 
-  /* SEO Keywords Strip */
-  .seo-keywords {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 18px 0 20px;
-    margin-bottom: 4px;
-  }
-
-  .seo-keywords h4 {
-    font-size: 0.85rem;
-    color: #e2e8f0;
-    margin-bottom: 10px;
-    font-weight: 700;
-  }
-
-  .kw-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .kw-tags span {
-    font-size: 0.74rem;
-    color: #cbd5e1;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 4px 9px;
-    border-radius: 6px;
+  .disc-wrap {
+    padding-top: 20px;
   }
 
   /* Strong Disclaimer Box */
