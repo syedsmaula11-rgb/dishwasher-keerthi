@@ -1,155 +1,199 @@
 ---
 const phone = '+917829925997';
+
+const includes = [
+  {
+    icon: '🔍',
+    title: 'Complete Fault Diagnosis',
+    desc: 'Error codes, drainage, water inlet, heating, motor and control panel check.',
+  },
+  {
+    icon: '🧼',
+    title: 'Filter & Spray Arm Cleaning',
+    desc: 'Removing food particles, grease and hard-water scaling for better wash results.',
+  },
+  {
+    icon: '💧',
+    title: 'Leak & Drain Test',
+    desc: 'Full cycle check to confirm no water leakage, proper draining and drying.',
+  },
+  {
+    icon: '🔧',
+    title: 'Quality Spare Replacement',
+    desc: 'Faulty parts replaced only after sharing a clear estimate before repair.',
+  },
+  {
+    icon: '🛡️',
+    title: '90 Days Service Warranty*',
+    desc: 'Service warranty on repair work done with quality compatible parts.',
+  },
+  {
+    icon: '⚡',
+    title: 'Doorstep Visit in 60 Mins*',
+    desc: 'Fast technician visit at your home, apartment, café or restaurant in Bangalore.',
+  },
+];
 ---
 
 <section class="section section-soft" id="types">
   <div class="container">
     <div class="section-head">
-      <h2>Home &amp; <span class="blue-text">Commercial Dishwasher</span> Service</h2>
-      <p>We service both residential built-in/freestanding units and heavy-duty commercial dishwashers in Bangalore.</p>
+      <h2>What's Included in Our <span class="blue-text">Doorstep Service</span></h2>
+      <p>
+        Every service visit is handled by an experienced technician with clear diagnosis,
+        proper cleaning and transparent repair estimate.
+      </p>
     </div>
 
-    <div class="types-grid">
-      <!-- Home -->
-      <article class="type-card">
-        <div class="type-badge home">🏠 Home Dishwashers</div>
-        <h3>Residential Dishwasher Repair &amp; Installation</h3>
-        <p>
-          Built-in and freestanding dishwashers for apartments and villas across Bangalore.
-          We handle error codes, draining issues, heating faults, door locks and new installations.
-        </p>
-        <ul class="brand-tags">
-          <li>IFB</li>
-          <li>Bosch</li>
-          <li>Siemens</li>
-          <li>LG</li>
-          <li>Samsung</li>
-          <li>Faber</li>
-          <li>KAFF</li>
-          <li>Hafele</li>
-          <li>AmazonBasics</li>
-          <li>Voltas Beko</li>
-        </ul>
-        <a href={`tel:${phone}`} class="type-btn">📞 Call for Home Service</a>
-      </article>
-
-      <!-- Commercial -->
-      <article class="type-card commercial">
-        <div class="type-badge comm">🍽️ Commercial Dishwashers</div>
-        <h3>Restaurant, Hotel &amp; Café Dishwasher Service</h3>
-        <p>
-          High-load commercial dishwasher repair for restaurants, cloud kitchens, cafés and hotels.
-          Hood-type, rack conveyor &amp; undercounter units serviced by experienced technicians.
-        </p>
-        <ul class="brand-tags">
-          <li>Winterhalter</li>
-          <li>Electrolux Professional</li>
-          <li>Hobart-type Units</li>
-          <li>Undercounter</li>
-          <li>Hood Type</li>
-          <li>Rack Conveyor</li>
-          <li>Glasswashers</li>
-        </ul>
-        <a href="#book" class="type-btn">📅 Book Commercial Inspection</a>
-      </article>
+    <div class="includes-grid">
+      {includes.map((item) => (
+        <article class="include-card">
+          <div class="include-icon" aria-hidden="true">{item.icon}</div>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </article>
+      ))}
     </div>
+
+    <div class="service-cta-box">
+      <div>
+        <strong>Need doorstep dishwasher service in Bangalore?</strong>
+        <p>Book a callback or call us directly for quick response.</p>
+      </div>
+      <div class="cta-btns">
+        <a href={`tel:${phone}`} class="btn-call">📞 Call 78299 25997</a>
+        <a href="#book" class="btn-book">📅 Book Service</a>
+      </div>
+    </div>
+
+    <p class="types-note">
+      *60-minute visit subject to location &amp; technician availability. 90-day warranty applies to service work &amp; selected parts; T&amp;C apply.
+    </p>
   </div>
 </section>
 
 <style>
   .blue-text { color: #0b63d6; }
 
-  .types-grid {
+  .includes-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
 
-  .type-card {
+  .include-card {
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 22px 20px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    display: flex;
-    flex-direction: column;
+    padding: 20px 18px;
+    transition: transform 0.16s, box-shadow 0.16s;
   }
 
-  .type-card.commercial {
-    border-top: 4px solid #0b63d6;
+  .include-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
   }
 
-  .type-badge {
-    display: inline-block;
-    align-self: flex-start;
-    font-size: 0.75rem;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 99px;
-    margin-bottom: 10px;
-  }
-
-  .type-badge.home {
+  .include-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
     background: #dbeafe;
-    color: #1e3a8a;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
   }
 
-  .type-badge.comm {
+  .include-card h3 {
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+    font-weight: 800;
+  }
+
+  .include-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .service-cta-box {
+    margin-top: 26px;
     background: #0b63d6;
     color: #fff;
-  }
-
-  .type-card h3 {
-    font-size: 1.1rem;
-    color: var(--dark);
-    margin-bottom: 8px;
-    font-weight: 800;
-  }
-
-  .type-card p {
-    font-size: 0.88rem;
-    color: var(--muted);
-    line-height: 1.55;
-    margin-bottom: 14px;
-  }
-
-  .brand-tags {
-    list-style: none;
+    border-radius: 14px;
+    padding: 20px 22px;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 18px;
   }
 
-  .brand-tags li {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 0.76rem;
-    font-weight: 600;
-    padding: 4px 9px;
-    border-radius: 6px;
+  .service-cta-box strong {
+    display: block;
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin-bottom: 4px;
   }
 
-  .type-btn {
-    margin-top: auto;
-    text-align: center;
+  .service-cta-box p {
+    font-size: 0.86rem;
+    opacity: 0.92;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-call {
+    background: #fff;
+    color: #0b63d6;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 10px 16px;
+    border-radius: 9px;
+  }
+
+  .btn-book {
     background: #1e3a8a;
     color: #fff;
-    padding: 11px 14px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 10px 16px;
     border-radius: 9px;
-    font-weight: 700;
-    font-size: 0.9rem;
   }
 
-  .type-btn:hover {
-    background: #0b63d6;
+  .types-note {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
   }
 
-  @media (max-width: 780px) {
-    .types-grid {
+  @media (max-width: 900px) {
+    .includes-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .includes-grid {
       grid-template-columns: 1fr;
-      gap: 14px;
+    }
+    .service-cta-box {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .cta-btns {
+      width: 100%;
+    }
+    .btn-call, .btn-book {
+      flex: 1;
+      text-align: center;
     }
   }
 </style>
