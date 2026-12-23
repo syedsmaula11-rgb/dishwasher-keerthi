@@ -17,11 +17,11 @@ const heroImage = '/hero.jpg';
       </div>
 
       <h1>Dishwasher Service in <span class="blue-text">Bangalore</span></h1>
-      <p class="brand-line">Home &amp; Commercial • Doorstep Experts</p>
+      <p class="brand-line">Winterhalter • IFB • Electrolux Specialists</p>
 
       <p class="hero-desc">
         Doorstep <strong>dishwasher repair in Bangalore</strong> within 60 mins* for home &amp; commercial units.
-        We fix drain issues, error codes, heating faults &amp; installation at your doorstep.
+        We fix drain issues, error codes, heating faults &amp; installation for Winterhalter, IFB and Electrolux.
         Service starts from <strong class="price">₹299</strong> with <strong>90 days warranty*</strong>.
       </p>
 
@@ -48,11 +48,11 @@ const heroImage = '/hero.jpg';
       </div>
     </div>
 
-    <!-- 2. CLEAN IMAGE CARD (Bottom) -->
+    <!-- 2. CLEAN IMAGE CARD (Bottom - Overlay Removed) -->
     <div class="hero-media">
       <img
         src={heroImage}
-        alt="Dishwasher service and repair technician in Bangalore — Uniquick Dishwasher Care"
+        alt="Dishwasher repair technician in Bangalore — uniquick service"
         width="900"
         height="360"
         loading="eager"
@@ -61,10 +61,14 @@ const heroImage = '/hero.jpg';
 
       <div id="heroFallback" class="hero-fallback">
         <span>🔧</span>
-        <strong>Uniquick Dishwasher Care</strong>
+        <strong>uniquick service</strong>
         <small>Doorstep Repair • Bangalore</small>
       </div>
     </div>
+
+    <p class="hero-note">
+      *T&amp;C apply. 60-min visit subject to location &amp; availability. ₹299 is inspection/visit charge; parts extra.
+    </p>
 
   </div>
 </section>
@@ -72,11 +76,11 @@ const heroImage = '/hero.jpg';
 <style>
   .hero {
     background: #f8fafc;
-    padding: 12px 0 20px;
+    padding: 12px 0 18px;
   }
 
   .hero-content {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .trust-pills {
@@ -160,7 +164,6 @@ const heroImage = '/hero.jpg';
     font-weight: 700;
     border-radius: 9px;
     box-shadow: 0 5px 14px rgba(30, 58, 138, 0.28);
-    text-align: center;
   }
 
   .btn-red {
@@ -170,7 +173,6 @@ const heroImage = '/hero.jpg';
     font-size: 0.92rem;
     font-weight: 700;
     border-radius: 9px;
-    text-align: center;
   }
 
   .stats-row {
@@ -200,19 +202,20 @@ const heroImage = '/hero.jpg';
     overflow: hidden;
     box-shadow: var(--shadow);
     background: linear-gradient(135deg, #0b63d6 0%, #084a9e 100%);
-    height: 180px;
+    margin-top: 6px;
+    height: 175px;
   }
 
   .hero-media img {
     width: 100%;
-    height: 180px;
+    height: 175px;
     object-fit: cover;
     display: block;
   }
 
   .hero-fallback {
     display: none;
-    height: 180px;
+    height: 175px;
     color: #fff;
     flex-direction: column;
     align-items: center;
@@ -223,4 +226,11 @@ const heroImage = '/hero.jpg';
   .hero-fallback span { font-size: 1.8rem; }
   .hero-fallback strong { font-size: 1.1rem; }
   .hero-fallback small { font-size: 0.76rem; opacity: 0.92; }
+
+  .hero-note {
+    margin-top: 8px;
+    font-size: 0.66rem !important;
+    color: var(--muted) !important;
+    line-height: 1.3 !important;
+  }
 </style>

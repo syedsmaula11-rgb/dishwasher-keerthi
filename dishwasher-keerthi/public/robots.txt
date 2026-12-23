@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /thank-you
 
-Sitemap: https://uniquickdishwashercare.in/sitemap-index.xml
+Sitemap: https://uniquickservice.co.in/sitemap-index.xml
